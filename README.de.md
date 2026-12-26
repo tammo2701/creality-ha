@@ -1,8 +1,8 @@
 # Creality 3D Printer für Home Assistant
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
-[![GitHub Release](https://img.shields.io/github/v/release/tammo2701/creality-ender5s1)](https://github.com/tammo2701/creality-ender5s1/releases)
-[![Validate](https://github.com/tammo2701/creality-ender5s1/actions/workflows/validate.yml/badge.svg)](https://github.com/tammo2701/creality-ender5s1/actions/workflows/validate.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/tammo2701/creality-ha)](https://github.com/tammo2701/creality-ha/releases)
+[![Validate](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > 🇬🇧 [Read the English version (README.md)](README.md)
@@ -47,7 +47,7 @@ Keine Cloud und keine zusätzlichen Python-Pakete nötig – nutzt direkt das in
 
 1. Öffne **HACS** in Home Assistant.
 2. Klicke oben rechts auf das Menü → **Benutzerdefinierte Repositories**.
-3. Füge die URL dieses Repositories (`https://github.com/tammo2701/creality-ender5s1`) hinzu und wähle als Kategorie **Integration**.
+3. Füge die URL dieses Repositories (`https://github.com/tammo2701/creality-ha`) hinzu und wähle als Kategorie **Integration**.
 4. Suche nach **Creality 3D Printer** und klicke auf **Herunterladen**.
 5. Starte Home Assistant neu.
 

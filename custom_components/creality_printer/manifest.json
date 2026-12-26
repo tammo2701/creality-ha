@@ -3,9 +3,9 @@
   "name": "Creality 3D Printer",
   "codeowners": ["@tammo2701"],
   "config_flow": true,
-  "documentation": "https://github.com/tammo2701/creality-ender5s1",
+  "documentation": "https://github.com/tammo2701/creality-ha",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/tammo2701/creality-ender5s1/issues",
+  "issue_tracker": "https://github.com/tammo2701/creality-ha/issues",
   "requirements": [],
   "version": "1.0.0"
 }
