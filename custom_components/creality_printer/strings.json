@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creality 3D-Drucker einrichten",
+        "description": "Verbinde deinen Creality 3D-Drucker (z. B. Ender-5 S1, Ender-3 V3, K1/K1 Max) über Moonraker/Klipper oder Creality Wi-Fi Box (WebSocket).",
+        "data": {
+          "name": "Name",
+          "model": "Modell (optional, z. B. Ender-5 S1, K1 Max)",
+          "protocol": "Verbindungsart",
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port (7125 für Moonraker, 9999 für Creality WS)",
+          "api_key": "API-Key (optional, nur bei Moonraker-Auth)",
+          "camera_stream_url": "Kamera Stream-URL (optional, z. B. http://IP:8080/?action=stream)",
+          "camera_snapshot_url": "Kamera Snapshot-URL (optional, z. B. http://IP:8080/?action=snapshot)",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Drucker fehlgeschlagen. Prüfe IP, Port und Protokoll.",
+      "invalid_response": "Der Drucker hat eine unerwartete Antwort gesendet.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieser Drucker ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Creality 3D-Drucker Optionen",
+        "description": "Aktualisiere Kamera-URLs, API-Key oder das Abfrageintervall.",
+        "data": {
+          "api_key": "API-Key (optional)",
+          "camera_stream_url": "Kamera Stream-URL (MJPEG/RTSP)",
+          "camera_snapshot_url": "Kamera Snapshot-URL (JPEG)",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    }
+  }
+}
