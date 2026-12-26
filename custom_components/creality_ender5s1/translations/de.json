@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creality Ender-5 S1 einrichten",
+        "description": "Verbinde deinen Ender-5 S1 über Moonraker/Klipper (z. B. Sonic Pad, Nebula Pad) oder Creality Wi-Fi Box (WebSocket).",
+        "data": {
+          "name": "Name",
+          "protocol": "Verbindungsart",
+          "host": "IP-Adresse oder Hostname",
+          "port": "Port (7125 für Moonraker, 9999 für Creality WS)",
+          "api_key": "API-Key (optional, nur bei Moonraker-Auth)",
+          "camera_stream_url": "Kamera Stream-URL (optional, z. B. http://IP:8080/?action=stream)",
+          "camera_snapshot_url": "Kamera Snapshot-URL (optional, z. B. http://IP:8080/?action=snapshot)",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum Drucker fehlgeschlagen. Prüfe IP, Port und Protokoll.",
+      "invalid_response": "Der Drucker hat eine unerwartete Antwort gesendet.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieser Drucker ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Creality Ender-5 S1 Optionen",
+        "description": "Aktualisiere Kamera-URLs, API-Key oder das Abfrageintervall.",
+        "data": {
+          "api_key": "API-Key (optional)",
+          "camera_stream_url": "Kamera Stream-URL (MJPEG/RTSP)",
+          "camera_snapshot_url": "Kamera Snapshot-URL (JPEG)",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        }
+      }
+    }
+  }
+}
