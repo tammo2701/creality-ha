@@ -5,14 +5,19 @@
 [![Validate](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![Creality 3D Printer Logo](custom_components/creality_printer/brand/logo.png)
+
 > 🇬🇧 [Read the English version (README.md)](README.md)
 
-Lokale Home Assistant Integration (`creality_printer`) für **Creality 3D-Drucker** – z. B. **Ender-5 S1**, **Ender-3 V3 Serie**, **K1 / K1 Max / K1C** sowie alle Drucker mit **Moonraker/Klipper** (Sonic Pad, Nebula Pad) oder **Creality WebSocket (Port 9999)**.
+Universelle lokale Home Assistant Integration (`creality_printer`) für **alle Creality 3D-Drucker** – z. B. **K1 / K1C / K1 Max**, **K2-Serie**, **Ender-Serie**, **CR-Serie** sowie alle Drucker mit **Moonraker/Klipper** (Sonic Pad, Nebula Pad) oder **Creality WebSocket (Port 9999)**.
 
 Keine Cloud und keine zusätzlichen Python-Pakete nötig – nutzt direkt das in Home Assistant eingebaute `aiohttp`.
 
 ## Funktionen
 
+- **Automatische lokale Geräteerkennung**
+  - Erkennt kompatible Creality- und Moonraker-Drucker automatisch im lokalen Netzwerk per **mDNS / Zeroconf** und **DHCP** und bietet sie direkt in Home Assistant zur Einrichtung an
+  - Prüft automatisch Moonraker (`7125`) und Creality WebSocket (`9999`)
 - **Buttons zur Steuerung**
   - **Druck starten** (setzt einen pausierten Druck fort oder startet die letzte/neueste G-Code-Datei)
   - **Druck pausieren**
@@ -31,14 +36,14 @@ Keine Cloud und keine zusätzlichen Python-Pakete nötig – nutzt direkt das in
   - Wenn keine URLs angegeben werden, wird automatisch `http://<IP>:8080/?action=stream` bzw. `?action=snapshot` genutzt (Standard bei Sonic Pad / MJPG-Streamer).
 - **Einrichtung & Optionen über die UI**
   - Einrichtungsassistent auf Deutsch und Englisch
-  - Name und Modell frei wählbar (z. B. `Ender-5 S1`, `K1 Max`)
+  - Name und Modell frei wählbar (z. B. `K1 Max`, `Ender-3 V3`)
   - Kamera-URLs, API-Key und Abfrageintervall jederzeit nachträglich änderbar
 
 ## Unterstützte Verbindungsarten
 
 1. **Moonraker / Klipper** (Standard-Port `7125`)  
-   z. B. Creality Sonic Pad, Nebula Pad, K1-Serie oder Raspberry Pi mit Klipper / Mainsail / Fluidd.
-2. **Creality Wi-Fi Box / Creality WebSocket** (Standard-Port `9999`)  
+   z. B. Creality Sonic Pad, Nebula Pad, K1-/K2-Serie oder Raspberry Pi mit Klipper / Mainsail / Fluidd.
+2. **Creality Wi-Fi / WebSocket** (Standard-Port `9999`)  
    Direkte lokale WebSocket-Verbindung.
 
 ## Installation
@@ -46,17 +51,22 @@ Keine Cloud und keine zusätzlichen Python-Pakete nötig – nutzt direkt das in
 ### Option 1: HACS (empfohlen)
 
 1. Öffne **HACS** in Home Assistant.
-2. Klicke oben rechts auf das Menü → **Benutzerdefinierte Repositories**.
-3. Füge die URL dieses Repositories (`https://github.com/tammo2701/creality-ha`) hinzu und wähle als Kategorie **Integration**.
-4. Suche nach **Creality 3D Printer** und klicke auf **Herunterladen**.
-5. Starte Home Assistant neu.
+2. Suche nach **Creality 3D Printer** (oder füge `https://github.com/tammo2701/creality-ha` unter **Benutzerdefinierte Repositories** mit Kategorie **Integration** hinzu).
+3. Klicke auf **Herunterladen**.
+4. Starte Home Assistant neu.
 
 ### Option 2: Manuelle Installation
 
-1. Kopiere den Ordner `custom_components/creality_printer` in das `config/custom_components/`-Verzeichnis deiner Home Assistant Installation.
+1. Kopiere den Ordner `custom_components/creality_printer` in das `config/custom_components/`-Verzeichnis deiner Home Assistant Installation (oder entpacke die Release-ZIP direkt in `config/`).
 2. Starte Home Assistant neu.
 
 ## Einrichtung
+
+### Automatische Erkennung (empfohlen)
+
+Nach dem Neustart von Home Assistant erscheinen kompatible Drucker im lokalen Netzwerk automatisch unter **Einstellungen → Geräte & Dienste → Entdeckt**. Klicke auf **Konfigurieren**, prüfe Name/Modell sowie Kamera-URLs und bestätige die Einrichtung.
+
+### Manuelle Einrichtung
 
 1. Gehe zu **Einstellungen → Geräte & Dienste → Integration hinzufügen** und suche nach **Creality 3D Printer**.
 2. Gib Name, optional Modell, Verbindungsart, IP-Adresse, Port und optional API-Key sowie Kamera-URLs ein.

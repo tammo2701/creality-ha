@@ -1,18 +1,33 @@
 {
   "config": {
+    "flow_title": "{name}",
     "step": {
       "user": {
         "title": "Set up Creality 3D Printer",
-        "description": "Connect your Creality 3D printer (e.g. Ender-5 S1, Ender-3 V3, K1/K1 Max) via Moonraker/Klipper or Creality Wi-Fi Box (WebSocket).",
+        "description": "Connect any Creality 3D printer (e.g. K1 series, K2 series, Ender series, CR series) via Moonraker/Klipper or Creality Wi-Fi (WebSocket).",
         "data": {
           "name": "Name",
-          "model": "Model (optional, e.g. Ender-5 S1, K1 Max)",
+          "model": "Model (optional, e.g. K1 Max, Ender-3 V3)",
           "protocol": "Connection type",
           "host": "IP address or hostname",
           "port": "Port (7125 for Moonraker, 9999 for Creality WS)",
           "api_key": "API key (optional, only if Moonraker auth is enabled)",
           "camera_stream_url": "Camera stream URL (optional, e.g. http://IP:8080/?action=stream)",
           "camera_snapshot_url": "Camera snapshot URL (optional, e.g. http://IP:8080/?action=snapshot)",
+          "scan_interval": "Polling interval (seconds)"
+        }
+      },
+      "confirm": {
+        "title": "Creality 3D Printer discovered",
+        "description": "A compatible printer was found on your local network: **{name}** (`{host}:{port}`). Review the settings and confirm setup.",
+        "data": {
+          "name": "Name",
+          "model": "Model (optional, e.g. K1 Max, Ender-3 V3)",
+          "protocol": "Connection type",
+          "port": "Port",
+          "api_key": "API key (optional, only if Moonraker auth is enabled)",
+          "camera_stream_url": "Camera stream URL (optional)",
+          "camera_snapshot_url": "Camera snapshot URL (optional)",
           "scan_interval": "Polling interval (seconds)"
         }
       }
@@ -23,7 +38,9 @@
       "unknown": "An unexpected error occurred."
     },
     "abort": {
-      "already_configured": "This printer is already configured."
+      "already_configured": "This printer is already configured.",
+      "no_host": "No valid IP address could be determined for the discovered device.",
+      "not_supported_device": "The discovered device did not respond as a compatible Creality/Moonraker printer."
     }
   },
   "options": {

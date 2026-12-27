@@ -23,3 +23,7 @@ home-assistant.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local release packages / chat uploads
+*.zip
+uploads/

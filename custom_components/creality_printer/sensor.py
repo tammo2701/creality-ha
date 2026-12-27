@@ -123,7 +123,7 @@ async def async_setup_entry(
 
 
 class CrealityPrinterSensor(CrealityPrinterEntity, SensorEntity):
-    """Sensor-Entität für den Creality Ender-5 S1."""
+    """Sensor-Entität für Creality 3D-Drucker."""
 
     entity_description: CrealitySensorDescription
 

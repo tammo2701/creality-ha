@@ -65,7 +65,7 @@ async def async_setup_entry(
 
 
 class CrealityCamera(Camera):
-    """Live-Kamera für den Creality Ender-5 S1 (MJPEG, Snapshot oder RTSP)."""
+    """Live-Kamera für Creality 3D-Drucker (MJPEG, Snapshot oder RTSP)."""
 
     _attr_has_entity_name = True
     _attr_name = "Kamera"

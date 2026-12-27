@@ -3,9 +3,59 @@
   "name": "Creality 3D Printer",
   "codeowners": ["@tammo2701"],
   "config_flow": true,
+  "dhcp": [
+    {
+      "hostname": "creality*"
+    },
+    {
+      "hostname": "ender*"
+    },
+    {
+      "hostname": "k1*"
+    },
+    {
+      "hostname": "k2*"
+    },
+    {
+      "hostname": "sonicpad*"
+    },
+    {
+      "hostname": "nebula*"
+    },
+    {
+      "hostname": "cr-*"
+    }
+  ],
   "documentation": "https://github.com/tammo2701/creality-ha",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/tammo2701/creality-ha/issues",
   "requirements": [],
-  "version": "1.0.0"
+  "version": "1.1.0",
+  "zeroconf": [
+    "_moonraker._tcp.local.",
+    {
+      "type": "_http._tcp.local.",
+      "name": "creality*"
+    },
+    {
+      "type": "_http._tcp.local.",
+      "name": "ender*"
+    },
+    {
+      "type": "_http._tcp.local.",
+      "name": "k1*"
+    },
+    {
+      "type": "_http._tcp.local.",
+      "name": "k2*"
+    },
+    {
+      "type": "_http._tcp.local.",
+      "name": "sonicpad*"
+    },
+    {
+      "type": "_http._tcp.local.",
+      "name": "nebula*"
+    }
+  ]
 }

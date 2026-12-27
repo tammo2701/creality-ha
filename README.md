@@ -5,14 +5,19 @@
 [![Validate](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/tammo2701/creality-ha/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+![Creality 3D Printer Logo](custom_components/creality_printer/brand/logo.png)
+
 > 🇩🇪 [Deutsche Version lesen (README.de.md)](README.de.md)
 
-Local Home Assistant custom integration (`creality_printer`) for **Creality 3D printers** — including the **Ender-5 S1**, **Ender-3 V3 series**, **K1 / K1 Max / K1C**, and any printer connected via **Moonraker/Klipper** (e.g. Sonic Pad, Nebula Pad) or **Creality WebSocket (port 9999)**.
+Universal local Home Assistant integration (`creality_printer`) for **all Creality 3D printers** — including the **K1 / K1C / K1 Max**, **K2 series**, **Ender series**, **CR series**, and any printer connected via **Moonraker/Klipper** (e.g. Sonic Pad, Nebula Pad) or **Creality WebSocket (port 9999)**.
 
 No cloud account or extra Python packages required — it uses Home Assistant's built-in `aiohttp` client.
 
 ## Features
 
+- **Automatic local discovery**
+  - Detects compatible Creality / Moonraker printers automatically on your local network via **mDNS / Zeroconf** and **DHCP** and offers them directly in Home Assistant for one-click setup
+  - Automatically probes Moonraker (`7125`) and Creality WebSocket (`9999`)
 - **Print control buttons**
   - **Start Print** (resumes a paused print or starts the last/newest G-code file)
   - **Pause Print**
@@ -37,8 +42,8 @@ No cloud account or extra Python packages required — it uses Home Assistant's 
 ## Supported Connection Types
 
 1. **Moonraker / Klipper** (default port `7125`)  
-   e.g. Creality Sonic Pad, Nebula Pad, rooted K1 series, or a Raspberry Pi running Klipper / Mainsail / Fluidd.
-2. **Creality Wi-Fi Box / Creality WebSocket** (default port `9999`)  
+   e.g. Creality Sonic Pad, Nebula Pad, K1/K2 series, or any Klipper / Mainsail / Fluidd setup.
+2. **Creality Wi-Fi / WebSocket** (default port `9999`)  
    Direct local WebSocket connection supported by many Creality printers and Wi-Fi boxes.
 
 ## Installation
@@ -46,22 +51,27 @@ No cloud account or extra Python packages required — it uses Home Assistant's 
 ### Option 1: HACS (recommended)
 
 1. Open **HACS** in Home Assistant.
-2. Open the menu (top right) → **Custom repositories**.
-3. Add the URL of this repository (`https://github.com/tammo2701/creality-ha`) and select **Integration** as the category.
-4. Search for **Creality 3D Printer** and click **Download**.
-5. Restart Home Assistant.
+2. Search for **Creality 3D Printer** (or add `https://github.com/tammo2701/creality-ha` under **Custom repositories** with category **Integration**).
+3. Click **Download**.
+4. Restart Home Assistant.
 
 ### Option 2: Manual installation
 
-1. Copy the `custom_components/creality_printer` folder into your Home Assistant `config/custom_components/` directory.
+1. Copy the `custom_components/creality_printer` folder into your Home Assistant `config/custom_components/` directory (or extract the release ZIP into `config/`).
 2. Restart Home Assistant.
 
 ## Configuration
 
+### Automatic discovery (recommended)
+
+After restarting Home Assistant, compatible printers on your local network appear automatically under **Settings → Devices & Services → Discovered**. Click **Configure**, review the name/model and camera settings, and confirm.
+
+### Manual setup
+
 1. Go to **Settings → Devices & Services → Add Integration**.
 2. Search for **Creality 3D Printer**.
 3. Enter:
-   - **Name** and optional **Model** (e.g. `Ender-5 S1`, `K1 Max`)
+   - **Name** and optional **Model** (e.g. `K1 Max`, `Ender-3 V3`)
    - **Connection type** (Moonraker/Klipper or Creality WebSocket)
    - **IP address or hostname**
    - **Port** (`7125` for Moonraker, `9999` for Creality WS)
