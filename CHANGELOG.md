@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-30
+
+### Added
+- Running binary sensor for automation use.
+
+### Changed
+- Normalize printer status values such as `running` to `printing` and expose a fixed set of status options.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

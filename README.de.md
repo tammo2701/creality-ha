@@ -23,7 +23,8 @@ Keine Cloud und keine zusätzlichen Python-Pakete nötig – nutzt direkt das in
   - **Druck pausieren**
   - **Druck stoppen**
 - **Sensoren**
-  - **Druckstatus** (`idle`, `printing`, `paused`, `complete`, `error`)
+  - **Druckstatus** (`idle`, `printing`, `paused`, `complete`, `error`); übliche Gerätewerte wie `running` werden zu `printing` vereinheitlicht
+  - **Läuft** (binärer Sensor: `on` während des Druckens, sonst `off`; pausiert gilt als nicht laufend), geeignet für Automationen
   - **Verbleibende Zeit** (Dauer in Minuten/Sekunden, mit formatierten Attributen)
   - **Restzeit (HH:MM:SS)** (direkt lesbarer Text, z. B. `01:24:30`)
   - **Geschätztes Ende** (Zeitstempel / ETA)

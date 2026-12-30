@@ -45,6 +45,16 @@ SENSOR_DESCRIPTIONS: tuple[CrealitySensorDescription, ...] = (
         key="status",
         name="Druckstatus",
         icon="mdi:printer-3d",
+        device_class=SensorDeviceClass.ENUM,
+        options=[
+            "offline",
+            "idle",
+            "printing",
+            "paused",
+            "complete",
+            "error",
+            "unknown",
+        ],
         value_fn=lambda state: state.status,
     ),
     CrealitySensorDescription(

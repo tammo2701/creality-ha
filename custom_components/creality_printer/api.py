@@ -61,7 +61,7 @@ def _normalize_status(raw_status: str | int | None) -> str:
         return mapping.get(raw_status, "unknown")
 
     value = str(raw_status).strip().lower()
-    if value in ("printing", "busy"):
+    if value in ("printing", "busy", "running", "in_progress", "in progress"):
         return "printing"
     if value in ("paused", "pausing"):
         return "paused"
@@ -71,7 +71,7 @@ def _normalize_status(raw_status: str | int | None) -> str:
         return "idle"
     if value in ("error", "failed", "shutdown"):
         return "error"
-    return value or "unknown"
+    return "unknown"
 
 
 class CrealityPrinterClient:

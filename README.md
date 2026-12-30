@@ -23,7 +23,8 @@ No cloud account or extra Python packages required — it uses Home Assistant's 
   - **Pause Print**
   - **Stop Print**
 - **Sensors**
-  - **Print status** (`idle`, `printing`, `paused`, `complete`, `error`)
+  - **Print status** (`idle`, `printing`, `paused`, `complete`, `error`); common printer values such as `running` are normalized to `printing`
+  - **Running** binary sensor (`on` while printing, `off` otherwise; paused counts as not running), suitable for automations
   - **Remaining time** (duration in seconds/minutes with formatted attributes)
   - **Remaining time (HH:MM:SS)** (ready-to-display text, e.g. `01:24:30`)
   - **Estimated finish (ETA)** (timestamp)

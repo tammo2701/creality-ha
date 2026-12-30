@@ -10,6 +10,7 @@ DEFAULT_MODEL = "3D Printer"
 
 PLATFORMS: list[Platform] = [
     Platform.BUTTON,
+    Platform.BINARY_SENSOR,
     Platform.SENSOR,
     Platform.CAMERA,
 ]
